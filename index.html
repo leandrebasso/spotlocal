@@ -50,6 +50,7 @@
   .cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brick);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:8px;border:1px solid var(--brick);transition:background .15s ease;}
   .btn:hover{background:var(--brick-dark);border-color:var(--brick-dark);}
+  button.btn{font-family:inherit;cursor:pointer;}
   .micro{font-size:13.5px;color:var(--muted);max-width:200px;line-height:1.45;}
 
   .phone-col{display:flex;justify-content:center;}
@@ -261,7 +262,7 @@
     <div class="wrap">
       <h2 class="serif">Écris "DEMO" en message privé pour tester gratuitement sur ton commerce.</h2>
       <p>On vous montre la conversation telle que vos clients la vivraient, avec votre carte et vos horaires. Si ça vous plaît, on installe. Sinon, vous n'avez rien perdu.</p>
-      <a class="btn" href="https://ig.me/m/" target="_blank" rel="noopener">Écrire "DEMO" en message privé</a>
+      <button class="btn" type="button" id="copy-demo">Copier "DEMO"</button>
       <div class="note">Réponse sous 24 h · Vieux-Boucau · Hossegor · Landes</div>
     </div>
   </section>
@@ -274,5 +275,24 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var b=document.getElementById('copy-demo');
+  if(!b) return;
+  function feedback(){ b.textContent='« DEMO » copié'; setTimeout(function(){ b.textContent='Copier "DEMO"'; },2400); }
+  function fallback(){
+    var a=document.createElement('textarea'); a.value='DEMO';
+    a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); feedback();
+  }
+  b.addEventListener('click', function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText('DEMO').then(feedback, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
 </body>
 </html>
